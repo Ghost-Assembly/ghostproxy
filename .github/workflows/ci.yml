@@ -23,10 +23,10 @@ jobs:
         with:
           version: 2026.11.14
       - run: npm ci --ignore-scripts
-      - name: Install Chromium
+      - name: Install Chromium and Firefox
         run: |
           for attempt in 1 2 3; do
-            ./node_modules/.bin/playwright install --with-deps chromium && exit 0
+            ./node_modules/.bin/playwright install --with-deps chromium firefox && exit 0
             echo "::warning::Playwright install attempt $attempt failed; retrying"
             sleep 15
           done
@@ -38,6 +38,10 @@ jobs:
           path: dist/ghostproxy-*.zip*
           if-no-files-found: error
           retention-days: 90
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: docs
   security:
     name: security
     uses: ./.github/workflows/security.yml
@@ -57,3 +61,13 @@ jobs:
           CHECKS: ${{ needs.checks.result }}
           SECURITY: ${{ needs.security.result }}
         run: test "$CHECKS" = success && test "$SECURITY" = success
+  docs:
+    name: docs
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      actions: read # Inspect workflow runs and download their tested artifacts.
+      pages: write # Publish the tested documentation artifact to Pages.
+      id-token: write # Authenticate the Pages deployment with GitHub OIDC.

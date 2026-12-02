@@ -8,6 +8,11 @@ one on a remote host. It sends the whole browser through the proxy you pick, tin
 icon with that proxy's color, and tells you when the proxy stops answering, so a dead proxy
 never looks like a broken internet connection. It never falls back to Direct on its own.
 
+**Documentation:** [ghost-assembly.com/ghostproxy](https://ghost-assembly.com/ghostproxy/) —
+[install](https://ghost-assembly.com/ghostproxy/#install),
+[toolbar states](https://ghost-assembly.com/ghostproxy/#toolbar),
+[troubleshooting](https://ghost-assembly.com/ghostproxy/#troubleshooting).
+
 ## Install
 
 Download `ghostproxy-<version>.zip` from the
@@ -68,9 +73,10 @@ own.
 Requires [mise](https://mise.jdx.dev/) and [just](https://just.systems/).
 
 ```sh
-just setup         # toolchain, npm dev dependencies, Playwright Chromium
+just setup         # toolchain, npm dev dependencies, Playwright Chromium and Firefox
 just run           # Chromium with the unpacked extension in a throwaway profile
 just run-firefox   # Firefox with the extension loaded temporarily (FIREFOX=/path/to/firefox)
+just docs          # serve the documentation site at localhost:8000
 just ci            # everything CI runs
 ```
 

@@ -6,11 +6,11 @@ bin := "./node_modules/.bin"
 default:
     @just --list
 
-# Install the exact toolchain, dependencies and Chromium
+# Install the exact toolchain, dependencies, Chromium and Firefox
 setup:
     mise install
     npm ci --ignore-scripts
-    {{bin}}/playwright install chromium
+    {{bin}}/playwright install chromium firefox
 
 # Format all source
 fmt:
@@ -54,7 +54,7 @@ run-firefox:
     {{bin}}/web-ext run --source-dir extension --firefox "${FIREFOX:-firefox}" --start-url about:addons
 
 # Everything CI runs
-ci: lint typecheck test security build test-browser
+ci: lint typecheck test security build test-browser test-docs
 
 # Remove generated output
 [confirm("Remove generated test and build output?")]
@@ -64,6 +64,14 @@ clean:
 # Run the end-to-end suite in Playwright's Chromium with the unpacked extension
 test-browser:
     {{bin}}/playwright test
+
+# Check the documentation site in Chromium and Firefox, including axe audits
+test-docs:
+    {{bin}}/playwright test --config playwright.docs.config.js
+
+# Serve the documentation site at localhost:8000
+docs:
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 # Regenerate the PNG icons from extension/icons/icon.svg
 icons:
