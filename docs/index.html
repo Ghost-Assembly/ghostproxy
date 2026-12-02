@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ghost Proxy · Ghost Assembly</title>
+        <meta
+            name="description"
+            content="Ghost Proxy is a Chrome and Firefox extension that switches the whole browser between SOCKS proxies and Direct in one click, tints its toolbar icon with the proxy in use, and warns when that proxy stops answering."
+        />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#03030a" />
+        <link rel="icon" type="image/png" href="assets/favicon.png" />
+        <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+        <link
+            rel="preload"
+            href="assets/fonts/orbitron-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="project.css" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Ghost Assembly" />
+        <meta property="og:title" content="Ghost Proxy" />
+        <meta
+            property="og:description"
+            content="Switch your browser between SOCKS proxies and Direct in one click, without touching system proxy settings."
+        />
+        <meta property="og:url" content="https://ghost-assembly.com/ghostproxy/" />
+        <meta
+            property="og:image"
+            content="https://ghost-assembly.com/ghostproxy/assets/og-image.png"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The Ghost Assembly logo" />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+
+        <div class="night">
+            <header class="bar">
+                <a class="crumb" href="#top" aria-label="Ghost Proxy, back to top">
+                    <img src="assets/emblem.webp" alt="" width="32" height="32" />
+                    <span class="org">Ghost Assembly</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span class="product">Ghost Proxy</span>
+                </a>
+                <nav aria-label="Site">
+                    <ul>
+                        <li><a href="#overview" aria-current="page">Docs</a></li>
+                        <li class="wide-only">
+                            <a
+                                href="https://github.com/Ghost-Assembly/ghostproxy/releases"
+                                >Releases</a
+                            >
+                        </li>
+                        <li>
+                            <a href="https://github.com/Ghost-Assembly/ghostproxy"
+                                >GitHub
+                                <svg
+                                    width="15"
+                                    height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M14 4h6v6" />
+                                    <path d="M20 4l-9 9" />
+                                    <path
+                                        d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"
+                                    /></svg
+                            ></a>
+                        </li>
+                        <li class="wide-only"><span class="version">v0.1.0</span></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <section class="hero" id="top" aria-labelledby="title">
+                <div class="halo" aria-hidden="true"></div>
+                <div>
+                    <p class="eyebrow">Chrome and Firefox extension</p>
+                    <h1 id="title">Ghost Proxy</h1>
+                    <p class="tagline">
+                        Switch your browser between SOCKS proxies and Direct in one
+                        click, without touching system proxy settings.
+                    </p>
+                    <p class="lede">
+                        Point it at any SOCKS4 or SOCKS5 proxy — a local forwarder, a
+                        proxy on your network, or one on a remote host. The whole
+                        browser goes through the proxy you pick, the toolbar icon takes
+                        that proxy's color, and a dead proxy is reported as a dead proxy
+                        instead of looking like a broken connection.
+                    </p>
+                    <ul class="chips" aria-label="At a glance">
+                        <li class="chip">Chrome 121+</li>
+                        <li class="chip">Firefox 140+</li>
+                        <li class="chip">MIT</li>
+                    </ul>
+                    <p class="actions">
+                        <a class="button primary" href="#install">
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 4v11" />
+                                <path d="M7 10l5 5 5-5" />
+                                <path d="M5 20h14" />
+                            </svg>
+                            Install</a
+                        >
+                        <a
+                            class="button"
+                            href="https://github.com/Ghost-Assembly/ghostproxy"
+                            >Source on GitHub</a
+                        >
+                    </p>
+                </div>
+
+                <figure
+                    class="shot gp-shot"
+                    role="img"
+                    aria-label="The Ghost Proxy popup under its toolbar icon, which is filled blue. The header reads Ghost Proxy, Work. Three proxies are listed with their addresses — Work, socks.example.com port 1080, selected and marked blue; Home lab, 192.168.1.20 port 1080, green; and Local forwarder, 127.0.0.1 port 9050, orange — then Direct, and a Manage proxies link."
+                >
+                    <div class="gp-toolbar">
+                        <span class="gp-omnibox"></span>
+                        <span class="gp-icon" style="--c: #4493f8"
+                            ><svg width="22" height="22" viewBox="0 0 128 128">
+                                <rect
+                                    x="4"
+                                    y="4"
+                                    width="120"
+                                    height="120"
+                                    rx="28"
+                                    fill="var(--c)"
+                                />
+                                <path
+                                    d="M28 100V64a36 36 0 0 1 72 0v36"
+                                    fill="none"
+                                    stroke="#24292f"
+                                    stroke-width="12"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M48 100V66a16 16 0 0 1 32 0v34"
+                                    fill="none"
+                                    stroke="#24292f"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="gp-popup">
+                        <div class="gp-head">
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#3fb950"
+                                stroke-width="2.4"
+                                stroke-linecap="round"
+                            >
+                                <path d="M5 21V11a7 7 0 0 1 14 0v10" />
+                            </svg>
+                            <b>Ghost Proxy</b>
+                            <span>Work</span>
+                        </div>
+                        <ul class="gp-rows">
+                            <li class="on" style="--c: #4493f8">
+                                <i></i><b>Work</b><span>socks.example.com:1080</span>
+                            </li>
+                            <li style="--c: #3fb950">
+                                <i></i><b>Home lab</b><span>192.168.1.20:1080</span>
+                            </li>
+                            <li style="--c: #f0883e">
+                                <i></i><b>Local forwarder</b><span>127.0.0.1:9050</span>
+                            </li>
+                            <li style="--c: #8b949e"><i></i><b>Direct</b></li>
+                        </ul>
+                        <div class="gp-foot">Manage proxies</div>
+                    </div>
+                </figure>
+            </section>
+        </div>
+
+        <div class="docs">
+            <form class="toc-controls" aria-label="Table of contents visibility">
+                <label for="toc-toggle"
+                    ><input
+                        type="checkbox"
+                        id="toc-toggle"
+                        aria-controls="contents"
+                    />On this page</label
+                >
+            </form>
+            <nav id="contents" class="toc" aria-labelledby="toc-title">
+                <p class="toc-title" id="toc-title">On this page</p>
+                <ol>
+                    <li>
+                        <a href="#overview"><span class="n">01</span>Overview</a>
+                    </li>
+                    <li>
+                        <a href="#install"><span class="n">02</span>Install</a>
+                    </li>
+                    <li>
+                        <a href="#uninstall"><span class="n">03</span>Uninstall</a>
+                    </li>
+                    <li>
+                        <a href="#proxies"><span class="n">04</span>Proxies</a>
+                    </li>
+                    <li>
+                        <a href="#toolbar"><span class="n">05</span>Toolbar</a>
+                    </li>
+                    <li>
+                        <a href="#keyboard"><span class="n">06</span>Keyboard</a>
+                    </li>
+                    <li>
+                        <a href="#dns"><span class="n">07</span>DNS and privacy</a>
+                    </li>
+                    <li>
+                        <a href="#firefox"><span class="n">08</span>Firefox</a>
+                    </li>
+                    <li>
+                        <a href="#limits"><span class="n">09</span>Limits</a>
+                    </li>
+                    <li>
+                        <a href="#troubleshooting"
+                            ><span class="n">10</span>Troubleshooting</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#architecture"
+                            ><span class="n">11</span>Architecture</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#testing"><span class="n">12</span>Testing</a>
+                    </li>
+                    <li>
+                        <a href="#releasing"><span class="n">13</span>Releasing</a>
+                    </li>
+                    <li>
+                        <a href="#development"><span class="n">14</span>Development</a>
+                    </li>
+                </ol>
+                <ul class="toc-links">
+                    <li>
+                        <a href="https://github.com/Ghost-Assembly/ghostproxy/issues">
+                            <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 8v5" />
+                                <path d="M12 16.5h.01" />
+                            </svg>
+                            Report an issue</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://github.com/Ghost-Assembly/ghostproxy/blob/main/SECURITY.md"
+                        >
+                            <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"
+                                />
+                            </svg>
+                            Security policy</a
+                        >
+                    </li>
+                    <li>
+                        <a href="https://ghost-assembly.com/">
+                            <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M19 12H5" />
+                                <path d="M11 6l-6 6 6 6" />
+                            </svg>
+                            All Ghost Assembly projects</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="content" id="main">
+                <section class="section" id="overview" aria-labelledby="overview-title">
+                    <p class="kicker">01</p>
+                    <h2 id="overview-title">Overview</h2>
+                    <p class="lead">
+                        Ghost Proxy sets the browser's own proxy setting. Your system
+                        proxy, other browsers and other programs are untouched, and the
+                        browser is either on one proxy or on Direct — there are no
+                        per-site rules to maintain.
+                    </p>
+                    <div class="cards">
+                        <article class="card">
+                            <span class="icon"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="12" r="9" />
+                                    <circle cx="12" cy="12" r="3.5" /></svg
+                            ></span>
+                            <h3>One click</h3>
+                            <p>
+                                Pick a proxy or Direct from the toolbar popup. An
+                                optional keyboard shortcut flips between the last proxy
+                                and Direct.
+                            </p>
+                        </article>
+                        <article class="card">
+                            <span class="icon"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="4" y="4" width="16" height="16" rx="4" />
+                                    <path d="M8.5 16v-4a3.5 3.5 0 0 1 7 0v4" /></svg
+                            ></span>
+                            <h3>State by color</h3>
+                            <p>
+                                Each proxy has a color, and the whole toolbar icon takes
+                                it. Slate means Direct. You can tell where traffic goes
+                                without opening anything.
+                            </p>
+                        </article>
+                        <article class="card">
+                            <span class="icon"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3l9 16H3z" />
+                                    <path d="M12 10v4" />
+                                    <path d="M12 17h.01" /></svg
+                            ></span>
+                            <h3>Says when it is down</h3>
+                            <p>
+                                In Chrome, a failed connection through the proxy puts a
+                                red badge on the icon and a Switch to Direct button in
+                                the popup.
+                            </p>
+                        </article>
+                        <article class="card">
+                            <span class="icon"
+                                ><svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="5" y="11" width="14" height="9" rx="2" />
+                                    <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+                            ></span>
+                            <h3>Never falls back</h3>
+                            <p>
+                                A dead proxy is reported, not worked around. Traffic you
+                                meant to send through a proxy never quietly goes direct.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section" id="install" aria-labelledby="install-title">
+                    <p class="kicker">02</p>
+                    <h2 id="install-title">Install</h2>
+                    <p>
+                        Download <code>ghostproxy-&lt;version&gt;.zip</code> from the
+                        <a
+                            href="https://github.com/Ghost-Assembly/ghostproxy/releases/latest"
+                            >latest release</a
+                        >. The same zip works in both browsers, and a
+                        <code>.sha256</code> file beside it lets you check the download:
+                    </p>
+                    <div class="code night">
+                        <div class="code-label">Shell</div>
+                        <pre><code>sha256sum --check ghostproxy-0.1.0.zip.sha256</code></pre>
+                    </div>
+                    <h3>Chrome or Chromium 121+</h3>
+                    <ol class="steps">
+                        <li>
+                            <span class="n">1</span
+                            ><span>Unzip the release into a folder you will keep.</span>
+                        </li>
+                        <li>
+                            <span class="n">2</span
+                            ><span
+                                >Open <code>chrome://extensions</code> and turn on
+                                <strong>Developer mode</strong>.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="n">3</span
+                            ><span
+                                >Choose <strong>Load unpacked</strong> and select the
+                                folder.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="n">4</span
+                            ><span
+                                >Pin Ghost Proxy from the puzzle-piece menu so its icon
+                                stays visible.</span
+                            >
+                        </li>
+                    </ol>
+                    <h3>Firefox 140+</h3>
+                    <ol class="steps">
+                        <li>
+                            <span class="n">1</span
+                            ><span
+                                >Open
+                                <code>about:debugging#/runtime/this-firefox</code
+                                >.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="n">2</span
+                            ><span
+                                >Choose <strong>Load Temporary Add-on</strong> and
+                                select the zip.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="n">3</span
+                            ><span
+                                >In <code>about:addons</code> → Ghost Proxy, turn on
+                                <strong>Run in Private Windows</strong>.</span
+                            >
+                        </li>
+                    </ol>
+                    <p>
+                        Firefox removes temporary add-ons when it restarts, until Ghost
+                        Proxy is signed. The private-window step is required; see
+                        <a href="#firefox">Firefox</a> for why.
+                    </p>
+                </section>
+
+                <section
+                    class="section"
+                    id="uninstall"
+                    aria-labelledby="uninstall-title"
+                >
+                    <p class="kicker">03</p>
+                    <h2 id="uninstall-title">Uninstall</h2>
+                    <p>
+                        Remove it from <code>chrome://extensions</code> or
+                        <code>about:addons</code>. The browser drops the proxy setting
+                        an extension controlled when the extension goes away, so the
+                        browser returns to its own proxy configuration. Your saved
+                        proxies are deleted with it.
+                    </p>
+                </section>
+
+                <section class="section" id="proxies" aria-labelledby="proxies-title">
+                    <p class="kicker">04</p>
+                    <h2 id="proxies-title">Proxies</h2>
+                    <p>
+                        Open the options page from <strong>Manage proxies</strong> in
+                        the popup, or right-click the toolbar icon →
+                        <strong>Options</strong> in Chrome and
+                        <strong>Manage Extension</strong> → <strong>Preferences</strong>
+                        in Firefox.
+                    </p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Field</th>
+                                <th scope="col">Rules</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Name</td>
+                                <td>
+                                    1 to 40 characters. Shown in the popup and in the
+                                    toolbar tooltip.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Host</td>
+                                <td>
+                                    A host name or IPv4 address, such as
+                                    <code>127.0.0.1</code> or
+                                    <code>socks.example.com</code>. Stored in lowercase.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Port</td>
+                                <td>
+                                    1 to 65535. A local forwarder such as
+                                    <code>ssh -D 1080</code> listens on the port you
+                                    give it.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Scheme</td>
+                                <td>
+                                    SOCKS5 or SOCKS4. Prefer SOCKS5; see
+                                    <a href="#dns">DNS and privacy</a>.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Color</td>
+                                <td>
+                                    One of eight; a new proxy gets the first color not
+                                    yet in use. There is no red, which is kept for the
+                                    down warning.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul class="gp-palette" aria-label="The eight proxy colors">
+                        <li style="--c: #4493f8">Blue</li>
+                        <li style="--c: #3fb950">Green</li>
+                        <li style="--c: #f0883e">Orange</li>
+                        <li style="--c: #ab7df8">Purple</li>
+                        <li style="--c: #f778ba">Pink</li>
+                        <li style="--c: #e3b341">Yellow</li>
+                        <li style="--c: #39c5cf">Teal</li>
+                        <li style="--c: #c9d1d9">Silver</li>
+                    </ul>
+                    <h3>Editing and order</h3>
+                    <ul class="bullets">
+                        <li>
+                            <span
+                                ><strong>Two proxies cannot share an address.</strong>
+                                The browser's setting records only scheme, host and
+                                port, so a duplicate could not be told apart.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong
+                                    >Editing the proxy in use applies at once.</strong
+                                >
+                                Change its address and the browser switches to the new
+                                one; rename it or change its color and nothing
+                                reconnects.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong
+                                    >Deleting the proxy in use switches to
+                                    Direct</strong
+                                >, after asking.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong>↑ and ↓ set the popup's order.</strong> The
+                                first proxy is the one the shortcut picks before you
+                                have used any.</span
+                            >
+                        </li>
+                    </ul>
+                    <h3>Bypass list</h3>
+                    <p>
+                        Hosts on the bypass list always connect directly, one per line.
+                        The default is <code>localhost</code>, <code>127.0.0.1</code>,
+                        <code>::1</code> and <code>&lt;local&gt;</code> (names without a
+                        dot). Neither browser sends <code>localhost</code> through a
+                        proxy anyway; in Chrome, add <code>&lt;-loopback&gt;</code> to
+                        change that. Saving the list re-applies the proxy in use.
+                    </p>
+                </section>
+
+                <section class="section" id="toolbar" aria-labelledby="toolbar-title">
+                    <p class="kicker">05</p>
+                    <h2 id="toolbar-title">Toolbar</h2>
+                    <p>
+                        The icon shows where traffic goes; the badge appears only when
+                        something needs your attention. Hover the icon for the proxy's
+                        name and address.
+                    </p>
+                    <ul class="gp-states">
+                        <li>
+                            <span class="gp-tile" style="--c: #4493f8"></span>
+                            <span
+                                ><strong>Filled with a color</strong> — the proxy with
+                                that color is in use.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="gp-tile plain"></span>
+                            <span
+                                ><strong>Slate</strong> — Direct, or the browser's own
+                                proxy settings.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="gp-tile" style="--c: #4493f8"
+                                ><b class="down">!</b></span
+                            >
+                            <span
+                                ><strong>Red !</strong> — the browser could not reach
+                                the proxy (Chrome only). The popup offers
+                                <strong>Switch to Direct</strong>. The warning clears
+                                after 30 seconds without errors, or when you
+                                switch.</span
+                            >
+                        </li>
+                        <li>
+                            <span class="gp-tile plain"><b>?</b></span>
+                            <span
+                                ><strong>Grey ?</strong> — another program, extension or
+                                policy set a proxy that is not one of yours. If another
+                                extension or a policy controls the setting, the popup
+                                says so and switching is disabled.</span
+                            >
+                        </li>
+                    </ul>
+                    <div class="note">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 11v5" />
+                            <path d="M12 7.5h.01" />
+                        </svg>
+                        <p>
+                            <strong
+                                >Why errors right after a switch are ignored.</strong
+                            >
+                            Requests already in flight to the previous proxy keep
+                            failing for a moment after you switch. Errors in the first
+                            two seconds are not held against the new proxy.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="section" id="keyboard" aria-labelledby="keyboard-title">
+                    <p class="kicker">06</p>
+                    <h2 id="keyboard-title">Keyboard</h2>
+                    <p>
+                        One command,
+                        <strong>Toggle between the last proxy and Direct</strong>, ships
+                        without a key so it cannot collide with your desktop's or
+                        browser's shortcuts. Assign one yourself:
+                    </p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Browser</th>
+                                <th scope="col">Where</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chrome</td>
+                                <td><code>chrome://extensions/shortcuts</code></td>
+                            </tr>
+                            <tr>
+                                <td>Firefox</td>
+                                <td>
+                                    <code>about:addons</code> → ⚙ →
+                                    <strong>Manage Extension Shortcuts</strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        The popup is keyboard-operable too: the proxies are a radio
+                        group, so the arrow keys move between them and switch.
+                    </p>
+                </section>
+
+                <section class="section" id="dns" aria-labelledby="dns-title">
+                    <p class="kicker">07</p>
+                    <h2 id="dns-title">DNS and privacy</h2>
+                    <p>
+                        With <strong>SOCKS5</strong>, the browser hands host names to
+                        the proxy, so DNS lookups happen at the proxy and do not leak
+                        from this machine. With <strong>SOCKS4</strong>, names are
+                        resolved locally before the connection is made. Prefer SOCKS5.
+                    </p>
+                    <p>Ghost Proxy asks for three permissions and nothing else:</p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Permission</th>
+                                <th scope="col">Used for</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>proxy</code></td>
+                                <td>Changing the browser's proxy setting.</td>
+                            </tr>
+                            <tr>
+                                <td><code>storage</code></td>
+                                <td>Remembering your proxies, on this machine only.</td>
+                            </tr>
+                            <tr>
+                                <td><code>alarms</code></td>
+                                <td>
+                                    Clearing the proxy-down warning after 30 quiet
+                                    seconds.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        It has no host permissions and no content scripts, reads no
+                        pages, makes no network requests of its own and collects no
+                        data. Proxies are stored with <code>storage.local</code>, not
+                        synced, because a port that is right on one machine is rarely
+                        right on another.
+                    </p>
+                </section>
+
+                <section class="section" id="firefox" aria-labelledby="firefox-title">
+                    <p class="kicker">08</p>
+                    <h2 id="firefox-title">Firefox</h2>
+                    <p>
+                        The same extension runs in Firefox, with two differences the
+                        browser imposes.
+                    </p>
+                    <ul class="bullets">
+                        <li>
+                            <span
+                                ><strong>Private-window access is required.</strong>
+                                Firefox lets an extension change the proxy only if it
+                                may run in private windows, and the proxy then applies
+                                to private windows too. Until you allow it, the popup
+                                says so and switching is disabled.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong>No down warning.</strong> Firefox reports proxy
+                                failures only to extensions with access to every
+                                website. Ghost Proxy does not ask for that, so in
+                                Firefox a dead proxy shows up as pages failing to
+                                load.</span
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-title">
+                    <p class="kicker">09</p>
+                    <h2 id="limits-title">Limits</h2>
+                    <ul class="bullets">
+                        <li>
+                            <span
+                                >The whole browser uses one proxy at a time; there are
+                                no per-site rules or PAC scripts.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                >SOCKS only. HTTP and HTTPS proxies, and SOCKS
+                                username/password authentication, are not
+                                supported.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                >Ghost Proxy cannot start, stop or test proxies. It
+                                learns that one is down only when a connection through
+                                it fails.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                >Chrome's incognito windows follow the setting only if
+                                you allow Ghost Proxy in incognito (<code
+                                    >chrome://extensions</code
+                                >
+                                → Details).</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                >If another extension or an enterprise policy controls
+                                the proxy, Ghost Proxy shows that and does not fight
+                                it.</span
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section
+                    class="section"
+                    id="troubleshooting"
+                    aria-labelledby="troubleshooting-title"
+                >
+                    <p class="kicker">10</p>
+                    <h2 id="troubleshooting-title">Troubleshooting</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">You see</th>
+                                <th scope="col">Check</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Red ! and pages fail</td>
+                                <td>
+                                    Is the proxy running and listening on that host and
+                                    port? For an <code>ssh -D</code> forwarder, is the
+                                    SSH session still up? Switch to Direct to get back
+                                    online.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Grey ? and switching disabled</td>
+                                <td>
+                                    The popup says whether another extension or a policy
+                                    controls the proxy. Disable the other proxy
+                                    extension, or ask your administrator about the
+                                    policy.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Firefox: switching disabled</td>
+                                <td>
+                                    Turn on <strong>Run in Private Windows</strong> for
+                                    Ghost Proxy in <code>about:addons</code>.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>A local site goes through the proxy</td>
+                                <td>Add its host to the bypass list.</td>
+                            </tr>
+                            <tr>
+                                <td>Incognito ignores the proxy</td>
+                                <td>
+                                    Allow Ghost Proxy in incognito from its Details page
+                                    in <code>chrome://extensions</code>.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section
+                    class="section"
+                    id="architecture"
+                    aria-labelledby="architecture-title"
+                >
+                    <p class="kicker">11</p>
+                    <h2 id="architecture-title">Architecture</h2>
+                    <p>
+                        Plain JavaScript ES modules, shipped as written: no build step
+                        and no runtime dependencies. One manifest declares both a
+                        service worker for Chrome and a background script for Firefox,
+                        so one zip serves both browsers.
+                    </p>
+                    <div
+                        class="diagram"
+                        role="img"
+                        aria-label="The popup and options pages and the background script call the shared library in extension/lib, which reads and writes the browser's proxy setting and extension storage. The library talks to the browser through lib/api.js, which is browser in Firefox and chrome in Chrome."
+                    >
+                        <div class="node">
+                            <b>popup · options</b
+                            ><span>Render state; send choices.</span>
+                        </div>
+                        <span class="arrow"
+                            ><svg
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="M13 6l6 6-6 6" /></svg
+                        ></span>
+                        <div class="node key">
+                            <b>lib/</b
+                            ><span>Every decision: validation, matching, health.</span>
+                        </div>
+                        <span class="arrow"
+                            ><svg
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="M13 6l6 6-6 6" /></svg
+                        ></span>
+                        <div class="node">
+                            <b>lib/api.js</b
+                            ><span><code>browser</code> or <code>chrome</code>.</span>
+                        </div>
+                        <span class="arrow"
+                            ><svg
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="M13 6l6 6-6 6" /></svg
+                        ></span>
+                        <div class="node">
+                            <b>proxy.settings</b
+                            ><span>The source of truth for what is active.</span>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Module</th>
+                                <th scope="col">Owns</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>profiles.js</code></td>
+                                <td>
+                                    Validating proxies and the bypass list at the
+                                    boundary; the color palette; storage.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>proxy-config.js</code></td>
+                                <td>
+                                    Building the browser's proxy value and matching it
+                                    back to a proxy. The only browser-specific code: the
+                                    setting's shape, detected from what the browser
+                                    returns, never from the user agent.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>state.js</code></td>
+                                <td>
+                                    Status, switching, the toggle command, proxy health
+                                    and the toolbar indicator.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>icon.js</code></td>
+                                <td>
+                                    Drawing the toolbar icon in a proxy's color, once
+                                    per color.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        Nothing stores a copy of "the active proxy". Ghost Proxy reads
+                        the browser's setting and matches it to a saved proxy each time,
+                        so the toolbar can never disagree with what the browser is
+                        doing. Proxy health lives in session storage: it survives the
+                        service worker sleeping, not a browser restart.
+                    </p>
+                </section>
+
+                <section class="section" id="testing" aria-labelledby="testing-title">
+                    <p class="kicker">12</p>
+                    <h2 id="testing-title">Testing</h2>
+                    <p>
+                        <code>just test</code> runs the Vitest unit suite: library
+                        functions take a browser-shaped <code>api</code> argument, so
+                        tests drive them with an in-memory fake of Chrome and Firefox.
+                    </p>
+                    <p>
+                        <code>just test-browser</code> loads the unpacked extension into
+                        Playwright's Chromium and browses through a SOCKS5 server the
+                        test starts itself. It proves pages load through the proxy, that
+                        DNS went through it, that a stopped proxy raises the warning,
+                        and that the popup and options pages pass axe.
+                    </p>
+                    <p>
+                        <code>just test-docs</code> checks this page in Chromium and
+                        Firefox: accessibility in both color schemes, keyboard
+                        navigation, a 360px phone, reduced motion, local assets only and
+                        no JavaScript. Playwright cannot load extensions into Firefox,
+                        so the extension itself is checked there by
+                        <code>web-ext lint</code> and by hand with
+                        <code>just run-firefox</code>.
+                    </p>
+                </section>
+
+                <section
+                    class="section"
+                    id="releasing"
+                    aria-labelledby="releasing-title"
+                >
+                    <p class="kicker">13</p>
+                    <h2 id="releasing-title">Releasing</h2>
+                    <p>
+                        Set the same version in <code>extension/manifest.json</code> and
+                        <code>package.json</code>, and merge it to main through a
+                        passing pull request. Then tag that commit:
+                    </p>
+                    <div class="code night">
+                        <div class="code-label">Shell</div>
+                        <pre><code>git tag v0.1.0
+git push origin v0.1.0</code></pre>
+                    </div>
+                    <p>
+                        The release workflow checks the tag against both version fields,
+                        that the commit is on main and that CI passed for it, then
+                        attaches the zip and its SHA-256 that CI built and tested. It
+                        never rebuilds. <code>just build</code> makes the same zip
+                        locally, byte for byte, from an explicit file allowlist.
+                    </p>
+                </section>
+
+                <section
+                    class="section"
+                    id="development"
+                    aria-labelledby="development-title"
+                >
+                    <p class="kicker">14</p>
+                    <h2 id="development-title">Development</h2>
+                    <p>
+                        <code>mise.toml</code> pins tool versions, the
+                        <code>justfile</code> owns commands, and npm owns development
+                        dependencies.
+                    </p>
+                    <div class="code night">
+                        <div class="code-label">Shell</div>
+                        <pre><code>just setup         # toolchain, npm dev dependencies, Playwright browsers
+just run           # Chromium with the unpacked extension, throwaway profile
+just run-firefox   # Firefox with the extension loaded temporarily
+just lint          # ESLint, Prettier, web-ext lint, ruff
+just typecheck     # tsc over the JSDoc types
+just test          # unit tests
+just test-browser  # end-to-end tests in Chromium
+just test-docs     # this page in Chromium and Firefox
+just security      # osv-scanner, gitleaks, actionlint, zizmor
+just build         # reproducible zip and SHA-256 in dist/
+just docs          # serve this page at localhost:8000
+just ci            # everything CI runs</code></pre>
+                    </div>
+                    <p>
+                        GitHub requires the <code>ci</code> check and CodeQL to pass
+                        before a pull request merges, and Pages publishes this page only
+                        after they pass on main.
+                    </p>
+                </section>
+            </main>
+        </div>
+
+        <footer class="foot night">
+            <div class="brand">
+                <img src="assets/emblem.webp" alt="" width="52" height="52" />
+                <div>
+                    <b>Ghost Assembly</b
+                    ><span
+                        >Small, sharp tools for the Linux desktop and the cloud.</span
+                    >
+                </div>
+            </div>
+            <nav aria-label="Footer">
+                <ul>
+                    <li><a href="https://ghost-assembly.com/">All projects</a></li>
+                    <li>
+                        <a href="https://github.com/Ghost-Assembly/ghostproxy"
+                            >Source</a
+                        >
+                    </li>
+                    <li>
+                        <a href="https://github.com/Ghost-Assembly/ghostproxy/releases"
+                            >Releases</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://github.com/Ghost-Assembly/ghostproxy/blob/main/SECURITY.md"
+                            >Security</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+            <p class="legal">Ghost Proxy is free software under the MIT license.</p>
+        </footer>
+    </body>
+</html>

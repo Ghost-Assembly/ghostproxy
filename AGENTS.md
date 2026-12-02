@@ -1,26 +1,30 @@
 # Working on Ghost Proxy (`ghostproxy`)
 
 A Manifest V3 extension for Chrome/Chromium and Firefox that switches the whole browser between
-SOCKS proxies and Direct. One `extension/` folder, one manifest and one zip serve both. README.md is for humans; this file holds the rules an agent must not break.
+SOCKS proxies and Direct. One `extension/` folder, one manifest and one zip serve both. README.md
+is for humans; the full user and developer docs are the static site in `docs/`, published at
+https://ghost-assembly.com/ghostproxy/; this file holds the rules an agent must not break.
 
 ## Commands
 
-| Recipe              | Does                                                             |
-| ------------------- | ---------------------------------------------------------------- |
-| `just setup`        | `mise install`, `npm ci`, Playwright Chromium                    |
-| `just fmt`          | Prettier, ESLint fixes, ruff                                     |
-| `just lint`         | ESLint (no warnings), Prettier check, ruff                       |
-| `just typecheck`    | `tsc` over the extension's JSDoc types                           |
-| `just test`         | Vitest unit tests (`tests/unit/`)                                |
-| `just test-browser` | Playwright end-to-end suite in Chromium (`tests/e2e/`)           |
-| `just security`     | osv-scanner, gitleaks, actionlint, zizmor                        |
-| `just build`        | Reproducible `dist/ghostproxy-<version>.zip` and `.sha256`       |
-| `just run`          | Chromium with the unpacked extension in a throwaway profile      |
-| `just run-firefox`  | Firefox with the extension loaded temporarily (`FIREFOX=` path)  |
-| `just icons`        | Regenerate `extension/icons/icon-*.png` from `icon.svg`          |
-| `just ci`           | `lint typecheck test security build test-browser` — CI runs this |
+| Recipe              | Does                                                            |
+| ------------------- | --------------------------------------------------------------- |
+| `just setup`        | `mise install`, `npm ci`, Playwright Chromium and Firefox       |
+| `just fmt`          | Prettier, ESLint fixes, ruff                                    |
+| `just lint`         | ESLint (no warnings), Prettier check, ruff                      |
+| `just typecheck`    | `tsc` over the extension's JSDoc types                          |
+| `just test`         | Vitest unit tests (`tests/unit/`)                               |
+| `just test-browser` | Playwright end-to-end suite in Chromium (`tests/e2e/`)          |
+| `just security`     | osv-scanner, gitleaks, actionlint, zizmor                       |
+| `just build`        | Reproducible `dist/ghostproxy-<version>.zip` and `.sha256`      |
+| `just run`          | Chromium with the unpacked extension in a throwaway profile     |
+| `just run-firefox`  | Firefox with the extension loaded temporarily (`FIREFOX=` path) |
+| `just test-docs`    | Playwright + axe over `docs/` in Chromium and Firefox           |
+| `just docs`         | Serve `docs/` at localhost:8000                                 |
+| `just icons`        | Regenerate `extension/icons/icon-*.png` from `icon.svg`         |
+| `just ci`           | `lint typecheck test security build test-browser test-docs`     |
 
-Run `just ci` before claiming done.
+Run `just ci` before claiming done; CI runs the same recipe.
 
 ## Hard constraints
 
@@ -29,9 +33,9 @@ Run `just ci` before claiming done.
 - **Never fall back to Direct without a click.** A proxy failure is reported, not acted on.
 - **Generic SOCKS wording.** The extension is for any SOCKS4/SOCKS5 proxy; user-facing text says
   "proxy", never "tunnel" or SSH.
-- **The toolbar shows state by color, not text.** `lib/icon.js` draws the icon with the arch in
-  the active profile's color; the badge is only for problems (`!` down, `?` set elsewhere).
-  Profile colors come from `PALETTE` in `lib/profiles.js`, which has no red.
+- **The toolbar shows state by color, not text.** `lib/icon.js` fills the icon's tile with the
+  active profile's color (slate for Direct); the badge is only for problems (`!` down, `?` set
+  elsewhere). Profile colors come from `PALETTE` in `lib/profiles.js`, which has no red.
 - **No default keyboard shortcut.** `commands` entries carry no `suggested_key`.
 - **All behavior lives in `extension/lib/`.** `background.js`, `popup.js` and `options.js` are
   wiring and rendering only. Library functions take a `chrome`-shaped `api` as their first
@@ -58,9 +62,24 @@ Run `just ci` before claiming done.
   no user-agent sniffing. Firefox needs private-window access to change the proxy
   (`getStatus` reports it as a control reason); Firefox has no `proxy.onProxyError`, so no down
   warning there.
-- Browser tests run in Chromium only (Playwright cannot load extensions into Firefox, and WebKit
-  is unsupported on this base). Firefox is covered by unit tests, `web-ext lint`, and a manual
-  `just run-firefox` check.
+- Extension browser tests run in Chromium only (Playwright cannot load extensions into Firefox,
+  and WebKit is unsupported on this base); the docs tests run in Chromium and Firefox. The
+  extension in Firefox is covered by unit tests, `web-ext lint`, and a manual `just run-firefox`
+  check.
+
+## Docs site
+
+- `docs/` is static HTML and CSS with **no JavaScript**; `tests/docs/docs.spec.js` fails on any
+  script, external request, axe violation or sideways scroll at 360 px.
+- `docs/style.css`, `docs/assets/fonts/`, `emblem.webp`, `favicon.png`, `apple-touch-icon.png`
+  and `og-image.png` are the shared Ghost Assembly docs template, byte-identical with the
+  quick\* sites (e.g. `Ghost-Assembly/quicktiler`). Never edit them here; site-only styling goes
+  in `docs/project.css`.
+- The page's version, minimum browser versions, permission list and tagline are checked against
+  `extension/manifest.json`; a release bumps `.version` and the tag example in `docs/index.html`.
+  README.md's links into the page by `#fragment` are a contract the tests check.
+- CI uploads `docs/` as the Pages artifact on main; the `docs` job deploys it only after `ci`
+  passes.
 
 ## Gotchas
 
@@ -84,6 +103,14 @@ Run `just ci` before claiming done.
   no such option.
 - `just test` takes no arguments: a variadic recipe swallowed the next recipe name in
   `just test security`. Run `./node_modules/.bin/vitest run <filter>` directly to filter.
+
+## Cross-repo duties
+
+- The one-liner — "Switch your browser between SOCKS proxies and Direct in one click, without
+  touching system proxy settings." — must read identically in README.md, `package.json`, the
+  manifest `description`, the docs tagline, this repo's GitHub About, the hub repo's
+  (`Ghost-Assembly/ghost-assembly.github.io`) card for Ghost Proxy and the ghost-assembly.com
+  profile row. Changing what Ghost Proxy does or how it is pitched means updating all of them.
 
 ## Conventions
 
