@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Ghost Proxy</title>
+        <link rel="stylesheet" href="base.css" />
+        <link rel="stylesheet" href="popup.css" />
+        <script type="module" src="popup.js"></script>
+    </head>
+    <body>
+        <header class="bar">
+            <span id="logo"></span>
+            <h1>Ghost Proxy</h1>
+            <span id="current"></span>
+        </header>
+        <main>
+            <div id="banner" role="alert" hidden>
+                <span>Proxy down</span>
+                <button type="button" id="go-direct">Switch to Direct</button>
+            </div>
+            <p id="control" role="note" hidden></p>
+            <fieldset id="choices" role="radiogroup" aria-labelledby="choices-label">
+                <legend id="choices-label" class="sr-only">Proxy</legend>
+                <p id="empty" hidden>
+                    No proxies yet. <a href="#" class="open-options">Add a proxy</a>
+                </p>
+                <div id="list"></div>
+            </fieldset>
+            <p id="status" class="muted" aria-live="polite"></p>
+        </main>
+        <footer>
+            <a href="#" class="open-options">Manage proxies</a>
+        </footer>
+    </body>
+</html>

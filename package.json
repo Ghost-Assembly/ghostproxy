@@ -1,0 +1,24 @@
+{
+  "name": "ghostproxy",
+  "version": "0.1.0",
+  "description": "Switch your browser between SOCKS proxies and Direct in one click, without touching system proxy settings.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/chrome": "0.3.9",
+    "eslint": "10.16.0",
+    "eslint-plugin-security": "4.2.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "web-ext": "10.8.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

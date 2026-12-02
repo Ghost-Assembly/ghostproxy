@@ -1,0 +1,4 @@
+# actionlint 1.7.12 rejects GitHub's newer `$/` self-reference, so workflows keep `./`.
+rules:
+  self-repository:
+    disable: true

@@ -1,0 +1,59 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          version: 2026.11.14
+      - run: npm ci --ignore-scripts
+      - name: Install Chromium
+        run: |
+          for attempt in 1 2 3; do
+            ./node_modules/.bin/playwright install --with-deps chromium && exit 0
+            echo "::warning::Playwright install attempt $attempt failed; retrying"
+            sleep 15
+          done
+          exit 1
+      - run: just ci
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension-bundle
+          path: dist/ghostproxy-*.zip*
+          if-no-files-found: error
+          retention-days: 90
+  security:
+    name: security
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      security-events: write # Upload CodeQL findings to GitHub code scanning.
+      actions: read # Required by CodeQL to read workflow run metadata.
+  ci:
+    name: ci
+    if: always()
+    needs: [checks, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every verification job
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          SECURITY: ${{ needs.security.result }}
+        run: test "$CHECKS" = success && test "$SECURITY" = success

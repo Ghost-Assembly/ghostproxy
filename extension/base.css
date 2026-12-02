@@ -1,0 +1,120 @@
+:root {
+    color-scheme: light dark;
+    --slate: #24292f;
+    --slate-fg: #e6edf3;
+    --ink: #1f2328;
+    --fog: #59636e;
+    --paper: #ffffff;
+    --mist: #f3f5f7;
+    --line: #d8dee4;
+    --danger: #cf222e;
+    --danger-wash: #ffebe9;
+    --focus: #0969da;
+    --grey: #6e7781;
+    font:
+        13px/1.45 system-ui,
+        sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e6edf3;
+        --fog: #9198a1;
+        --paper: #161b22;
+        --mist: #1f252d;
+        --line: #30363d;
+        --danger: #ff7b72;
+        --danger-wash: #3c1618;
+        --focus: #4493f8;
+        --primary: var(--slate-fg);
+        --primary-fg: var(--slate);
+    }
+}
+
+/* Set on body, not :root: Chrome gives extension pages a body font-size of 75%. */
+body {
+    margin: 0;
+    font:
+        13px/1.45 system-ui,
+        sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: var(--mist);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+a {
+    color: var(--focus);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.muted {
+    color: var(--fog);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* A real, focusable radio laid invisibly over its whole row or swatch: the row is the target. */
+input.cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.arch {
+    flex: none;
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .choice,
+    .swatch {
+        transition:
+            background-color 120ms ease,
+            box-shadow 120ms ease;
+    }
+}

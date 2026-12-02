@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Ghost Proxy — Proxies</title>
+        <link rel="stylesheet" href="base.css" />
+        <link rel="stylesheet" href="options.css" />
+        <script type="module" src="options.js"></script>
+    </head>
+    <body>
+        <header class="masthead">
+            <span id="logo"></span>
+            <div>
+                <h1>Ghost Proxy</h1>
+                <p>Send Chrome through a SOCKS proxy, or connect directly.</p>
+            </div>
+        </header>
+        <main>
+            <section aria-labelledby="proxies-heading">
+                <h2 id="proxies-heading">Proxies</h2>
+                <p id="no-proxies" class="muted" hidden>
+                    No proxies yet. Add one below, then pick it from the toolbar.
+                </p>
+                <ol id="proxies"></ol>
+            </section>
+
+            <section class="panel">
+                <form id="proxy-form" aria-labelledby="form-heading" novalidate>
+                    <h2 id="form-heading">Add proxy</h2>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input
+                            id="name"
+                            name="name"
+                            maxlength="40"
+                            aria-describedby="name-error"
+                        />
+                        <span id="name-error" class="error"></span>
+                    </div>
+                    <div class="row">
+                        <div class="field grow">
+                            <label for="host">Host</label>
+                            <input
+                                id="host"
+                                name="host"
+                                value="127.0.0.1"
+                                spellcheck="false"
+                                aria-describedby="host-error"
+                            />
+                            <span id="host-error" class="error"></span>
+                        </div>
+                        <div class="field port">
+                            <label for="port">Port</label>
+                            <input
+                                id="port"
+                                name="port"
+                                type="number"
+                                min="1"
+                                max="65535"
+                                inputmode="numeric"
+                                aria-describedby="port-error"
+                            />
+                            <span id="port-error" class="error"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="scheme">Scheme</label>
+                        <select
+                            id="scheme"
+                            name="scheme"
+                            aria-describedby="scheme-note scheme-error"
+                        >
+                            <option value="socks5">SOCKS5</option>
+                            <option value="socks4">SOCKS4</option>
+                        </select>
+                        <span id="scheme-note" class="muted">
+                            SOCKS5 resolves names through the proxy. SOCKS4 resolves
+                            them on this machine.
+                        </span>
+                        <span id="scheme-error" class="error"></span>
+                    </div>
+                    <fieldset class="field">
+                        <legend>Color</legend>
+                        <div id="swatches" class="swatches"></div>
+                    </fieldset>
+                    <div class="actions">
+                        <button type="submit" id="save-proxy" class="primary">
+                            Save proxy
+                        </button>
+                        <button type="button" id="cancel-edit" hidden>Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section aria-labelledby="bypass-heading">
+                <h2 id="bypass-heading">Bypass list</h2>
+                <p id="bypass-help" class="muted">
+                    Hosts that always connect directly, one per line.
+                    <code>&lt;local&gt;</code>
+                    matches names without a dot.
+                </p>
+                <textarea
+                    id="bypass"
+                    rows="5"
+                    spellcheck="false"
+                    aria-labelledby="bypass-heading"
+                    aria-describedby="bypass-help"
+                ></textarea>
+                <div class="actions">
+                    <button type="button" id="save-bypass">Save bypass list</button>
+                </div>
+            </section>
+
+            <p id="status" class="muted" aria-live="polite"></p>
+        </main>
+    </body>
+</html>
